@@ -1,0 +1,139 @@
+.ai-insights-panel {
+  grid-column: span 4;
+  padding: 24px;
+  position: relative;
+  background: linear-gradient(180deg, var(--bg-panel) 0%, rgba(35, 40, 50, 0.4) 100%);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.1);
+}
+
+.ai-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.ai-icon-pulse {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.ai-icon-pulse::before,
+.ai-icon-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: pulse 2s linear infinite;
+  z-index: -1;
+}
+
+.ai-icon-pulse::after {
+  animation-delay: 1s;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.ai-header h3 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.insight-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.insight-item {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 16px;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.insight-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+.insight-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.insight-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-urgent {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--accent-danger);
+}
+
+.badge-opportunity {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--accent-success);
+}
+
+.insight-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.insight-text strong {
+  color: var(--text-main);
+}
+
+.insight-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--primary);
+  font-weight: 500;
+  cursor: pointer;
+  background: transparent;
+  padding: 0;
+}
+
+.insight-action:hover {
+  color: var(--secondary);
+}
+
+.insight-action svg {
+  transition: transform var(--transition-fast);
+}
+
+.insight-action:hover svg {
+  transform: translateX(4px);
+}
